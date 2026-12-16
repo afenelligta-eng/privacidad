@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Privacidad Lite",
+  "version": "3.0",
+  "minimum_chrome_version": "114",
+  "description": "Protección máxima por defecto: bloquea rastreadores, píxeles, telemetría y geolocalización. Clic = pausar este sitio; clic derecho = pausar todo.",
+  "icons": {
+    "16": "icons/lock-16.png",
+    "32": "icons/lock-32.png",
+    "48": "icons/lock-48.png",
+    "128": "icons/lock-128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "contentSettings",
+    "privacy",
+    "storage",
+    "contextMenus",
+    "tabs"
+  ],
+  "background": { "service_worker": "bg.js" },
+  "action": {
+    "default_title": "Privacidad Lite: protección máxima activa (clic = pausar este sitio)",
+    "default_icon": {
+      "16": "icons/lock-16.png",
+      "32": "icons/lock-32.png",
+      "48": "icons/lock-48.png",
+      "128": "icons/lock-128.png"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "t", "enabled": true, "path": "rules.json" }]
+  }
+}
